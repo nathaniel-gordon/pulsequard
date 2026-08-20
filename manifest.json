@@ -1,0 +1,12 @@
+{
+  "name": "pulsequard",
+  "category": "ML",
+  "architecture": "observer / reactive dataflow graph",
+  "interface": "streaming watch CLI \u2014 python -m aad demo",
+  "testing": "metamorphic injection",
+  "demo_cmd": "python -m aad demo",
+  "test_cmd": "python -m pytest tests -q",
+  "entry_points": [
+    "aad/__main__.py"
+  ]
+}
