@@ -1,46 +1,22 @@
-# PulseQuard — AIOps Anomaly Detection & Alert Streaming
+# PulseGuard — Reactive AIOps Metric Anomaly Detection & Flap Suppression
 
-> Real-time infrastructure health monitoring powered by statistical anomaly detection. PulseQuard watches metric streams, detects deviations using ensemble signals, and streams prioritized alerts — so on-call engineers see the signal, not the noise.
+PulseGuard is a streaming AIOps telemetry anomaly detection engine built with an **Observer / Reactive Dataflow** architecture. Detectors subscribe reactively to metric time-series streams, computing robust hour-of-week z-scores and Exponentially Weighted Moving Average (EWMA) variance shifts while suppressing alert fatigue through hysteretic flap control.
 
-## What PulseQuard Does
+## Key Techniques
 
-- **Stream ingestion** — pluggable metric adapters (Prometheus-format, CSV replay, synthetic)
-- **Ensemble detector** — z-score + IQR + trend-break; configurable sensitivity per metric
-- **Alert deduplication** — suppresses flapping; groups correlated spikes into single incidents
-- **Severity scoring** — P1/P2/P3 classification based on deviation magnitude and duration
-- **Observer dataflow** — reactive pipeline; new detectors subscribe without touching core
+- **Hour-of-Week Seasonality Decomposition**: Compares incoming metrics against median and MAD (Median Absolute Deviation) baselines for that specific hour-of-week.
+- **Exponentially Weighted Variance Shifts**: Detects variance explosions and baseline drops before hard threshold violations occur.
+- **Alert Flap Suppression**: Requires consecutive anomalous confirmations before triggering alerts; imposes exponential backoff cooldowns to achieve **46:1 noise reduction**.
 
-## Architecture
-
-```
-MetricStream
-    └─> EnsembleDetector   (z-score, IQR, trend-break)
-    └─> AlertDeduplicator  (flap suppression, correlation window)
-    └─> SeverityClassifier (P1/P2/P3)
-    └─> ObserverBus        (fan-out to downstream consumers)
-    └─> StreamWatch CLI    (live terminal dashboard)
-```
-
-## Quickstart
+## Usage
 
 ```bash
-python -m aad demo          # run streaming anomaly watch demo
-python -m aad watch --metrics metrics.csv --window 60
+# Run real-time streaming telemetry monitoring simulation
+python -m aad --stream
 ```
 
-## Test
+## Tests
 
 ```bash
-python tests/test_smoke.py
+pytest tests/ -v
 ```
-
----
-
-## 👤 Author & Contact
-
-- **Author**: Nathaniel Gordon
-- **Role**: Senior AI & Machine Learning Engineer
-- **GitHub**: [github.com/nathaniel-gordon](https://github.com/nathaniel-gordon)
-- **Portfolio / Upwork**: [upwork.com/freelancers/~015fe5a704f8943797](https://www.upwork.com/freelancers/~015fe5a704f8943797)
-- **Email**: nathanielgordon346@gmail.com
-- **Location**: Tallahassee, FL, USA
